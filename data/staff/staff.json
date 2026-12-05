@@ -1,0 +1,19 @@
+{
+ "schema_version": 1,
+ "items": [
+  {
+   "id": "staff_cleaner",
+   "name": "Petugas Kebersihan",
+   "role": "cleaning",
+   "salary_per_day": 80000,
+   "effect": "cleanliness_upkeep"
+  },
+  {
+   "id": "staff_security",
+   "name": "Satpam",
+   "role": "security",
+   "salary_per_day": 100000,
+   "effect": "safety_upkeep"
+  }
+ ]
+}

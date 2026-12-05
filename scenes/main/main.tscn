@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bq0mall0main1"]
+
+[ext_resource type="Script" path="res://scenes/main/main.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/main/isometric_camera.gd" id="2"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1")
+
+[node name="IsoCamera" type="Camera3D" parent="."]
+transform = Transform3D(0.7071068, -0.4082483, 0.5773503, 0, 0.8164966, 0.5773503, -0.7071068, -0.4082483, 0.5773503, 40, 48, 40)
+orthogonal = true
+size = 18.0
+script = ExtResource("2")

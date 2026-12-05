@@ -1,0 +1,32 @@
+{
+ "schema_version": 1,
+ "items": [
+  {
+   "id": "quest_first_shop",
+   "name": "Toko Pertama",
+   "type": "build",
+   "target": "shop_cafe",
+   "goal_count": 1,
+   "reward_xp": 100,
+   "reward_money": 50000
+  },
+  {
+   "id": "quest_three_tenants",
+   "name": "Tiga Tenant",
+   "type": "build",
+   "target": "any_shop",
+   "goal_count": 3,
+   "reward_xp": 250,
+   "reward_money": 150000
+  },
+  {
+   "id": "quest_day_7_profit",
+   "name": "Laba 7 Hari",
+   "type": "economy",
+   "target": "net_profit_positive_days",
+   "goal_count": 7,
+   "reward_xp": 400,
+   "reward_money": 300000
+  }
+ ]
+}

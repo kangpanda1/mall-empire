@@ -1,0 +1,19 @@
+{
+ "schema_version": 1,
+ "items": [
+  {
+   "id": "economy_default",
+   "starting_balance": 500000,
+   "daily_visitors": 500,
+   "visitor_conversion_rate": 0.25,
+   "sales_commission_rate": 0.05,
+   "offline_cap_hours": 8.0,
+   "operating_expenses_per_day": {
+    "utilities": 60000,
+    "cleaning": 40000,
+    "maintenance": 50000,
+    "marketing": 75000
+   }
+  }
+ ]
+}

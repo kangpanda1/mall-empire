@@ -1,0 +1,80 @@
+{
+ "schema_version": 1,
+ "items": [
+  {
+   "id": "tenant_cafe",
+   "name": "Kopi Kita",
+   "category": "fnb",
+   "size": {
+    "x": 2,
+    "y": 2
+   },
+   "rent_per_day": 150000,
+   "avg_spend_per_visitor": 35000,
+   "attractiveness": 1.3,
+   "traffic_share": 0.25,
+   "upgrade_cost_base": 750000,
+   "color": "#c98a3d"
+  },
+  {
+   "id": "tenant_fashion",
+   "name": "Gayanesia",
+   "category": "fashion",
+   "size": {
+    "x": 2,
+    "y": 3
+   },
+   "rent_per_day": 220000,
+   "avg_spend_per_visitor": 120000,
+   "attractiveness": 1.0,
+   "traffic_share": 0.2,
+   "upgrade_cost_base": 1200000,
+   "color": "#7d5ba6"
+  },
+  {
+   "id": "tenant_electronics",
+   "name": "ElektronikPro",
+   "category": "electronics",
+   "size": {
+    "x": 3,
+    "y": 2
+   },
+   "rent_per_day": 300000,
+   "avg_spend_per_visitor": 250000,
+   "attractiveness": 0.8,
+   "traffic_share": 0.15,
+   "upgrade_cost_base": 2000000,
+   "color": "#3d7dc9"
+  },
+  {
+   "id": "tenant_pharmacy",
+   "name": "SehatSelalu",
+   "category": "health",
+   "size": {
+    "x": 1,
+    "y": 2
+   },
+   "rent_per_day": 120000,
+   "avg_spend_per_visitor": 60000,
+   "attractiveness": 0.6,
+   "traffic_share": 0.1,
+   "upgrade_cost_base": 600000,
+   "color": "#4caf50"
+  },
+  {
+   "id": "tenant_arcade",
+   "name": "Arena Game",
+   "category": "entertainment",
+   "size": {
+    "x": 2,
+    "y": 2
+   },
+   "rent_per_day": 180000,
+   "avg_spend_per_visitor": 50000,
+   "attractiveness": 1.5,
+   "traffic_share": 0.2,
+   "upgrade_cost_base": 900000,
+   "color": "#e91e63"
+  }
+ ]
+}

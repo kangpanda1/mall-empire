@@ -1,0 +1,13 @@
+{
+ "schema_version": 1,
+ "items": [
+  {
+   "id": "floor_ground",
+   "name": "Lantai 1",
+   "grid_width": 20,
+   "grid_height": 16,
+   "unlock_cost": 0,
+   "tenant_slots": 12
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "schema_version": 1,
+ "items": [
+  {
+   "id": "upgrade_floor_2",
+   "name": "Lantai 2",
+   "category": "expansion",
+   "cost": 5000000,
+   "unlock_level": 3
+  },
+  {
+   "id": "upgrade_marketing_basic",
+   "name": "Promo Dasar",
+   "category": "marketing",
+   "cost": 200000,
+   "unlock_level": 1,
+   "effect": "daily_visitors_+10pct"
+  }
+ ]
+}
