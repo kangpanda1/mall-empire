@@ -81,7 +81,7 @@ const TENANTS={
 };
 const CFG={start:500000,visitors:500,conv:.25,comm:.05,offCap:8,exp:{utilities:60000,cleaning:40000,maintenance:50000,marketing:75000},salaries:180000};
 const EXPENSES_DAY=CFG.exp.utilities+CFG.exp.cleaning+CFG.exp.maintenance+CFG.exp.marketing+CFG.salaries;
-const GW=20,GH=16,TW=64,TH=32,DAY_SEC=90;
+const GW=20,GH=16,TW=64,TH=32,DAY_SEC=600;
 const QUESTS=[
  {id:"q1",name:"Bangun toko pertama",desc:"Punya 1 tenant",check:s=>s.built>=1,reward:50000,xp:100},
  {id:"q2",name:"Tiga tenant",desc:"Punya 3 tenant",check:s=>s.built>=3,reward:150000,xp:250},
@@ -100,7 +100,7 @@ function freshState(){const s={v:1,money:CFG.start,day:1,dayT:0,xp:0,level:1,bui
  return s;}
 function save(){S.lastSave=Date.now();try{localStorage.setItem("mall_empire_save",JSON.stringify(S));}catch(e){}}
 function load(){try{const r=localStorage.getItem("mall_empire_save");if(!r)return null;const s=JSON.parse(r);if(!s||s.v!==1)return null;return s;}catch(e){return null;}}
-function buildCost(t){const n=S?S.shops.filter(s=>s.tid===t.id).length:0;
+function buildCost(t){const n=S?S.shops.filter(s=>TENANTS[s.tid]===t).length:0;
  return Math.floor(t.base/2*Math.pow(1.6,n));}
 function upgradeCost(t,lvl){return Math.floor(t.base*Math.pow(2,lvl));}
 function visitorMult(){return Math.pow(1.12,S.promos)*(S.floor2?1.3:1);}
