@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>MALL EMPIRE</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -10,43 +10,54 @@ html,body{height:100%;overflow:hidden;background:#141420;font-family:'Segoe UI',
 #wrap{position:relative;width:100vw;height:100vh}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 .hud{position:absolute;pointer-events:none}
-#topbar{top:0;left:0;right:0;display:flex;gap:10px;padding:10px 14px;align-items:center;background:linear-gradient(180deg,rgba(10,10,18,.92),rgba(10,10,18,0));pointer-events:auto}
+#topbar{top:0;left:0;right:0;display:flex;gap:8px;padding:10px 14px;align-items:center;flex-wrap:wrap;background:linear-gradient(180deg,rgba(10,10,18,.92),rgba(10,10,18,0));pointer-events:auto}
 .chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:6px 12px;font-size:14px;font-weight:600;white-space:nowrap}
 .chip b{color:#ffd54f}
 .chip small{display:block;font-size:10px;font-weight:400;opacity:.7}
-#lvlchip{cursor:pointer}
-#bottombar{bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px 12px;overflow-x:auto;background:linear-gradient(0deg,rgba(10,10,18,.92),rgba(10,10,18,0));pointer-events:auto;scrollbar-width:none}
+button.chip{cursor:pointer;font-family:inherit}
+#bottombar{bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom));overflow-x:auto;background:linear-gradient(0deg,rgba(10,10,18,.92),rgba(10,10,18,0));pointer-events:auto;scrollbar-width:none}
 #bottombar::-webkit-scrollbar{display:none}
-.bbtn{flex:0 0 auto;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:8px 12px;cursor:pointer;min-width:86px;text-align:center}
+.bbtn{flex:0 0 auto;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:8px 12px;cursor:pointer;min-width:86px;text-align:center;font-size:13px;font-weight:700;color:#eee}
 .bbtn:hover{background:rgba(255,255,255,.16)}
-.bbtn.sel{border-color:#ffd54f;background:rgba(255,213,79,.15)}
+.bbtn.sel{border-color:#ffd54f;background:rgba(213,79,79,.15);border-color:#ffd54f;background:rgba(255,213,79,.15)}
 .bbtn .nm{font-size:13px;font-weight:700}
-.bbtn .pr{font-size:11px;color:#ffd54f}
+.bbtn .pr{font-size:11px;color:#ffd54f;font-weight:400}
 .bbtn .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
 .bbtn.dis{opacity:.45;cursor:not-allowed}
-#panel{position:absolute;top:64px;right:12px;width:250px;max-width:calc(100vw - 24px);background:rgba(16,16,28,.95);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px;display:none;pointer-events:auto;z-index:5}
+#panel{position:absolute;top:64px;right:12px;width:270px;max-width:calc(100vw - 24px);max-height:calc(100vh - 190px);overflow-y:auto;background:rgba(16,16,28,.95);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px;display:none;pointer-events:auto;z-index:5;scrollbar-width:none}
+#panel::-webkit-scrollbar{display:none}
 #panel h3{font-size:15px;margin-bottom:4px}
 #panel .cat{font-size:11px;opacity:.65;margin-bottom:8px}
 #panel .stat{font-size:13px;line-height:1.7}
-#panel button{width:100%;margin-top:10px;padding:9px;border:0;border-radius:10px;background:#ffd54f;color:#222;font-weight:700;cursor:pointer;font-size:13px}
+#panel .row{display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+#panel .row b{color:#ffd54f}
+#panel .bar{height:7px;border-radius:5px;background:rgba(255,255,255,.12);margin:4px 0 8px;overflow:hidden}
+#panel .bar i{display:block;height:100%;background:#4caf50;border-radius:5px}
+#panel button{width:100%;margin-top:10px;padding:10px;border:0;border-radius:10px;background:#ffd54f;color:#222;font-weight:700;cursor:pointer;font-size:13px;font-family:inherit;min-height:40px}
 #panel button:disabled{opacity:.45;cursor:not-allowed}
+#panel button.red{background:#e53935;color:#fff}
 #panel .close{position:absolute;top:8px;right:10px;cursor:pointer;opacity:.6;font-size:16px}
-#quests{position:absolute;top:64px;left:12px;width:210px;max-width:calc(50vw - 20px);background:rgba(16,16,28,.9);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px;pointer-events:auto;font-size:12px}
+#quests{position:absolute;top:64px;left:12px;width:212px;max-width:calc(50vw - 20px);background:rgba(16,16,28,.9);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px;pointer-events:auto;font-size:12px}
 #quests h4{font-size:12px;margin-bottom:6px;color:#ffd54f}
 .q{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:4px 0;border-top:1px solid rgba(255,255,255,.06)}
 .q .t{flex:1}
 .q.done .t{opacity:.55;text-decoration:line-through}
-.q button{padding:3px 8px;border:0;border-radius:7px;background:#4caf50;color:#fff;font-size:11px;font-weight:700;cursor:pointer}
+.q button{padding:4px 10px;border:0;border-radius:7px;background:#4caf50;color:#fff;font-size:11px;font-weight:700;cursor:pointer;min-height:28px;min-width:44px;font-family:inherit}
 .q button:disabled{background:#333;cursor:default}
-#toasts{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;z-index:9}
-.toast{background:rgba(20,20,32,.92);border:1px solid rgba(255,213,79,.5);color:#ffd54f;padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;animation:tfade 2.4s forwards}
+#toasts{position:absolute;bottom:110px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;z-index:9}
+.toast{background:rgba(20,20,32,.92);border:1px solid rgba(255,213,79,.5);color:#ffd54f;padding:7px 14px;border-radius:20px;font-size:13px;font-weight:600;animation:tfade 2.4s forwards;text-align:center;max-width:86vw}
 @keyframes tfade{0%{opacity:0;transform:translateY(8px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
-#modal{position:absolute;inset:0;background:rgba(8,8,14,.75);display:none;align-items:center;justify-content:center;z-index:20}
-#modal .card{background:#1a1a2c;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:24px;max-width:340px;width:90%;text-align:center}
+#modal{position:absolute;inset:0;background:rgba(8,8,14,.75);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#modal .card{background:#1a1a2c;border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:24px;max-width:340px;width:100%;text-align:center}
 #modal h2{color:#ffd54f;margin-bottom:8px;font-size:19px}
 #modal p{font-size:14px;line-height:1.6;margin-bottom:14px}
-#modal button{padding:10px 26px;border:0;border-radius:10px;background:#ffd54f;color:#222;font-weight:800;cursor:pointer;font-size:14px}
-#hint{position:absolute;bottom:96px;right:14px;font-size:11px;opacity:.55;text-align:right;max-width:220px;pointer-events:none}
+#modal button{padding:10px 26px;border:0;border-radius:10px;background:#ffd54f;color:#222;font-weight:800;cursor:pointer;font-size:14px;font-family:inherit}
+#hint{position:absolute;bottom:110px;right:14px;font-size:11px;opacity:.55;text-align:right;max-width:220px;pointer-events:none}
+@media (max-width:480px){
+ #quests{width:170px;font-size:11px;padding:8px}
+ #panel{width:min(270px,calc(100vw - 24px))}
+ .chip{font-size:12.5px;padding:5px 9px}
+}
 </style>
 </head>
 <body>
@@ -58,6 +69,8 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
   <div class="chip" id="day">Hari 1</div>
   <div class="chip" id="lvlchip" title="Klik untuk detail">Lvl 1</div>
   <div class="chip" id="vis">0 pengunjung/hari</div>
+  <div class="chip" id="stars">⭐ 1</div>
+  <button class="chip" id="mutebtn" title="Suara">🔊</button>
 </div>
 <div id="quests" class="hud">
   <h4>MISI</h4>
@@ -69,328 +82,351 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 <div id="bottombar" class="hud"></div>
 <div id="modal" class="hud"><div class="card" id="mcard"></div></div>
 </div>
+<script src="game.js"></script>
 <script>
 "use strict";
-/* ===== DATA (mirror data/*.json Agent 0) ===== */
-const TENANTS={
- tenant_cafe:{name:"Kopi Kita",cat:"fnb",w:2,h:2,rent:150000,spend:35000,attract:1.3,share:.25,base:750000,color:"#c98a3d"},
- tenant_fashion:{name:"Gayanesia",cat:"fashion",w:2,h:3,rent:220000,spend:120000,attract:1.0,share:.20,base:1200000,color:"#7d5ba6"},
- tenant_electronics:{name:"ElektronikPro",cat:"electronics",w:3,h:2,rent:300000,spend:250000,attract:.8,share:.15,base:2000000,color:"#3d7dc9"},
- tenant_pharmacy:{name:"SehatSelalu",cat:"health",w:1,h:2,rent:120000,spend:60000,attract:.6,share:.10,base:600000,color:"#4caf50"},
- tenant_arcade:{name:"Arena Game",cat:"entertainment",w:2,h:2,rent:180000,spend:50000,attract:1.5,share:.20,base:900000,color:"#e91e63"}
-};
-const CFG={start:500000,visitors:500,conv:.25,comm:.05,offCap:8,exp:{utilities:60000,cleaning:40000,maintenance:50000,marketing:75000},salaries:180000};
-const EXPENSES_DAY=CFG.exp.utilities+CFG.exp.cleaning+CFG.exp.maintenance+CFG.exp.marketing+CFG.salaries;
-const GW=20,GH=16,TW=64,TH=32,DAY_SEC=600;
-const QUESTS=[
- {id:"q1",name:"Bangun toko pertama",desc:"Punya 1 tenant",check:s=>s.built>=1,reward:50000,xp:100},
- {id:"q2",name:"Tiga tenant",desc:"Punya 3 tenant",check:s=>s.built>=3,reward:150000,xp:250},
- {id:"q3",name:"Laba 7 hari",desc:"7 hari profit positif",check:s=>s.posDays>=7,reward:300000,xp:400},
- {id:"q4",name:"Pengusaha mall",desc:"Punya 6 tenant",check:s=>s.built>=6,reward:600000,xp:600}
-];
-/* ===== STATE ===== */
+/* ===== STATE / SAVE ===== */
 let S=null;
-function freshState(){const s={v:1,money:CFG.start,day:1,dayT:0,xp:0,level:1,built:0,posDays:0,
- shops:[],occ:{},claimed:[],promos:0,floor2:false,lastSave:Date.now(),nextShopId:1,visToday:0,earnedTotal:0};
- for(const[tid,ox,oy]of[["tenant_cafe",2,2],["tenant_fashion",6,2],["tenant_electronics",10,2]]){
-  const t=TENANTS[tid],id="s"+(s.nextShopId++);
-  s.shops.push({id,tid,ox,oy,lvl:1});
-  for(let a=0;a<t.w;a++)for(let b=0;b<t.h;b++)s.occ[(ox+a)+","+(oy+b)]=id;
-  s.built++;}
- return s;}
-function save(){S.lastSave=Date.now();try{localStorage.setItem("mall_empire_save",JSON.stringify(S));}catch(e){}}
-function load(){try{const r=localStorage.getItem("mall_empire_save");if(!r)return null;const s=JSON.parse(r);if(!s||s.v!==1)return null;return s;}catch(e){return null;}}
-function buildCost(t){const n=S?S.shops.filter(s=>TENANTS[s.tid]===t).length:0;
- return Math.floor(t.base/2*Math.pow(1.6,n));}
-function upgradeCost(t,lvl){return Math.floor(t.base*Math.pow(2,lvl));}
-function visitorMult(){return Math.pow(1.12,S.promos)*(S.floor2?1.3:1);}
-function tenantVisitors(t){return Math.round(CFG.visitors*t.share*t.attract*visitorMult());}
-function tenantIncomeDay(t,lvl){const mult=Math.pow(1.35,lvl-1);const v=tenantVisitors(t);
- const comm=v*CFG.conv*t.spend*mult*CFG.comm;return Math.round(t.rent*mult+comm);}
-function incomeDay(){let s=0;for(const sh of S.shops)s+=tenantIncomeDay(TENANTS[sh.tid],sh.lvl);return s;}
-function netDay(){return incomeDay()-EXPENSES_DAY;}
-function netPerSec(){return netDay()/DAY_SEC;}
-function xpForLevel(l){return Math.round(150*Math.pow(l,1.6));}
-function addXp(n){S.xp+=n;while(S.xp>=xpForLevel(S.level+1)-0&&xpForLevel(S.level+1)<=S.xp){S.xp-=xpForLevel(S.level+1);S.level++;toast("LEVEL UP! Level "+S.level);}}
-function fmt(n){n=Math.round(n);if(n>=1e9)return(n/1e9).toFixed(2)+"M";if(n>=1e6)return(n/1e6).toFixed(2)+"jt";if(n>=1e3)return(n/1e3).toFixed(0)+"rb";return""+n;}
-function rp(n){return"Rp "+fmt(n);}
+function save(){S.lastSave=Date.now();try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{const r=localStorage.getItem(SAVE_KEY);if(!r)return null;return migrate(JSON.parse(r));}catch(e){return null;}}
+function addXp(n){S.xp+=n;let up=false;
+ while(S.xp>=xpForLevel(S.level+1)){S.xp-=xpForLevel(S.level+1);S.level++;up=true;}
+ if(up){toast("LEVEL UP! Level "+S.level);sfx("level");}}
+/* ===== AUDIO (WebAudio, tanpa aset) ===== */
+let AC=null,padGain=null;
+function ensureAC(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
+function blip(f,dur,type,vol,when){const a=AC;if(!a)return;
+ const o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.value=f;
+ const t=a.currentTime+(when||0);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+ o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.05);}
+function sfx(n){if(!S||S.mute)return;if(!ensureAC())return;
+ if(n==="build"){blip(392,.12,"triangle",.15);blip(523,.18,"triangle",.15,.09);}
+ else if(n==="upgrade"){blip(523,.1,"triangle",.13);blip(659,.1,"triangle",.13,.08);blip(784,.16,"triangle",.13,.16);}
+ else if(n==="claim"){blip(659,.12,"sine",.14);blip(988,.2,"sine",.14,.08);}
+ else if(n==="error"){blip(160,.18,"sawtooth",.07);}
+ else if(n==="level"){[523,659,784,1047].forEach((f,i)=>blip(f,.18,"triangle",.12,i*.11));}
+ else if(n==="day"){blip(880,.09,"sine",.05);}
+ else if(n==="cash"){blip(1320,.06,"sine",.05);}}
+function startPad(){const a=ensureAC();if(!a||padGain)return;
+ const g=a.createGain();g.gain.value=S&&S.mute?0:.011;g.connect(a.destination);
+ [130.8,196,261.6].forEach(f=>{const o=a.createOscillator();o.type="sine";o.frequency.value=f;o.connect(g);o.start();});
+ const l=a.createOscillator(),lg=a.createGain();l.frequency.value=.08;lg.gain.value=.005;
+ l.connect(lg);lg.connect(g.gain);l.start();padGain=g;}
+document.addEventListener("pointerdown",()=>{ensureAC();startPad();},{once:true});
+function setMute(m){S.mute=m;if(padGain)padGain.gain.value=m?0:.011;updateHud();save();}
 /* ===== CANVAS / ISO ===== */
 const cv=document.getElementById("cv"),ctx=cv.getContext("2d");
+const GW=CFG.gw,GH=CFG.gh,TW=64,TH=32,DAY_SEC=CFG.daySec;
 let W=0,H=0,OX=0,OY=0,SCALE=1;
-function resize(){W=cv.width=window.innerWidth*devicePixelRatio;H=cv.height=window.innerHeight*devicePixelRatio;
+function resize(){const dpr=Math.min(2,window.devicePixelRatio||1);
+ W=cv.width=window.innerWidth*dpr;H=cv.height=window.innerHeight*dpr;
  const baseW=(GW+GH)*TW/2+80,baseH=(GW+GH)*TH/2+120;
- SCALE=Math.min(window.innerWidth/baseW,window.innerHeight/baseH,1.4);
- OX=W/2;OY=H*0.14;}
+ SCALE=Math.min(window.innerWidth/baseW,window.innerHeight/baseH,1.4)*dpr;
+ OX=W/2;OY=H*.14;}
 window.addEventListener("resize",resize);
 function isoX(gx,gy){return OX+(gx-gy)*TW/2*SCALE;}
 function isoY(gx,gy){return OY+(gx+gy)*TH/2*SCALE;}
 function screenToCell(mx,my){const a=(mx-OX)/(TW/2*SCALE),b=(my-OY)/(TH/2*SCALE);
- const gx=(a+b)/2,gy=(b-a)/2;return[Math.floor(gx),Math.floor(gy)];}
-/* ===== VISITORS DOTS ===== */
-let dots=[];let dotTimer=0;
+ return[Math.floor((a+b)/2),Math.floor((b-a)/2)];}
+/* ===== VISITORS (1 titik = 1 pengunjung, mampir lalu pulang) ===== */
+let dots=[],dotTimer=0;
 const ENTR={x:9,y:15,w:2,h:1};
 function entranceCenter(){return{x:ENTR.x+ENTR.w/2-.5,y:ENTR.y};}
-function spawnDot(){
- if(!S.shops.length)return;
- const e=entranceCenter();
- const sh=S.shops[Math.floor(Math.random()*S.shops.length)];
- const t=TENANTS[sh.tid];
- dots.push({x:e.x,y:e.y,tx:sh.ox+t.w/2-.5,ty:sh.oy+t.h/2-.5,p:0,speed:.5+Math.random()*.5});
-}
+function totalVisitors(){let v=0;for(const sh of S.shops)v+=tenantVisitors(TENANTS[sh.tid],S);return v;}
+function pickShopWeighted(){let total=0;const ws=S.shops.map(sh=>tenantVisitors(TENANTS[sh.tid],S));total=ws.reduce((a,b)=>a+b,0);
+ if(!total)return null;let r=Math.random()*total;
+ for(let i=0;i<S.shops.length;i++){r-=ws[i];if(r<=0)return S.shops[i];}return S.shops[S.shops.length-1];}
+function spawnDot(){const sh=pickShopWeighted();if(!sh)return;
+ const e=entranceCenter(),t=TENANTS[sh.tid];
+ dots.push({x:e.x,y:e.y,tx:sh.ox+t.w/2-.5,ty:sh.oy+t.h/2-.5,p:0,speed:.5+Math.random()*.5,
+  phase:"go",sh:sh.id,dwell:3+Math.random()*4,dt0:0});}
 function stepDots(dt){
- for(let i=dots.length-1;i>=0;i--){const d=dots[i];d.p+=dt*d.speed;
-  if(d.p>=1){dots.splice(i,1);}}
- dotTimer+=dt;const rate=Math.min(6,Math.max(.4,incomeDay()/50000));
- if(dotTimer>1/rate){dotTimer=0;spawnDot();}
-}
+ const rate=Math.min(10,Math.max(.3,totalVisitors()/DAY_SEC));
+ dotTimer+=dt;if(dotTimer>1/rate){dotTimer=0;if(dots.length<90)spawnDot();}
+ for(let i=dots.length-1;i>=0;i--){const d=dots[i];
+  if(d.phase==="go"){d.p+=dt*d.speed;if(d.p>=1){d.phase="stay";d.dt0=0;}}
+  else if(d.phase==="stay"){d.dt0+=dt;if(d.dt0>=d.dwell)d.phase="back";}
+  else{d.p-=dt*d.speed;if(d.p<=0)dots.splice(i,1);}}}
+/* ===== KEPUASAN (crowd pressure → drift) ===== */
+function stepSat(dt){for(const sh of S.shops){const t=TENANTS[sh.tid];
+ const target=satTarget(t,S),cur=satOf(S,sh);
+ S.sat[sh.id]=Math.max(.55,Math.min(1.15,cur+(target-cur)*Math.min(1,dt*.15)));}}
 /* ===== RENDER ===== */
-function draw(ts){
+function draw(){
  ctx.clearRect(0,0,W,H);
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#1a1a2e");g.addColorStop(1,"#101018");
  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- // tiles
- const tileAt=(gx,gy)=>{const k=gx+","+gy;return S.occ[k]||null;};
- for(let sum=0;sum<GW+GH-1;sum++){
-  for(let gx=Math.max(0,sum-GH+1);gx<=Math.min(GW-1,sum);gx++){
-   const gy=sum-gx;
-   const x=isoX(gx,gy),y=isoY(gx,gy);
-   const occupied=tileAt(gx,gy);
-   // hover highlight
-   let col=occupied?"rgba(255,255,255,.02)":"rgba(255,255,255,.07)";
-   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+TW/2*SCALE,y+TH/2*SCALE);ctx.lineTo(x,y+TH*SCALE);ctx.lineTo(x-TW/2*SCALE,y+TH/2*SCALE);ctx.closePath();
-   ctx.fillStyle=col;ctx.fill();ctx.strokeStyle="rgba(255,255,255,.06)";ctx.stroke();
-  }
- }
- // entrance
- drawShopBox(ENTR.x,ENTR.y,ENTR.w,ENTR.h,"#607d8b","ENTRANCE",0);
- // shops painter order by (ox+oy)
+ const tileAt=(gx,gy)=>S.occ[gx+","+gy]||null;
+ for(let sum=0;sum<GW+GH-1;sum++)for(let gx=Math.max(0,sum-GH+1);gx<=Math.min(GW-1,sum);gx++){
+  const gy=sum-gx,x=isoX(gx,gy),y=isoY(gx,gy),occupied=tileAt(gx,gy);
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+TW/2*SCALE,y+TH/2*SCALE);ctx.lineTo(x,y+TH*SCALE);ctx.lineTo(x-TW/2*SCALE,y+TH/2*SCALE);ctx.closePath();
+  ctx.fillStyle=occupied?"rgba(255,255,255,.02)":"rgba(255,255,255,.07)";ctx.fill();
+  ctx.strokeStyle="rgba(255,255,255,.06)";ctx.stroke();}
+ drawShopBox(ENTR.x,ENTR.y,ENTR.w,ENTR.h,"#607d8b","ENTRANCE",0,null);
  const sorted=[...S.shops].sort((a,b)=>(a.ox+a.oy)-(b.ox+b.oy));
- for(const sh of sorted){const t=TENANTS[sh.tid];
-  drawShopBox(sh.ox,sh.oy,t.w,t.h,t.color,t.name,sh.lvl,sh);
- }
- // dots
+ for(const sh of sorted){const t=TENANTS[sh.tid];drawShopBox(sh.ox,sh.oy,t.w,t.h,t.color,t.name,sh.lvl,sh);}
  for(const d of dots){
-  const x1=isoX(d.x,d.y),y1=isoY(d.x,d.y),x2=isoX(d.tx,d.ty),y2=isoY(d.tx,d.ty);
-  const x=x1+(x2-x1)*d.p,y=y1+(y2-y1)*d.p;
+  const e=entranceCenter();
+  const fx=d.phase==="back"?e.x:d.tx,fy=d.phase==="back"?e.y:d.ty;
+  const sx=d.phase==="back"?d.tx:e.x,sy=d.phase==="back"?d.ty:e.y;
+  const x=isoX(sx+(fx-sx)*d.p,sy+(fy-sy)*d.p),y=isoY(sx+(fx-sx)*d.p,sy+(fy-sy)*d.p);
   ctx.beginPath();ctx.arc(x,y-TH/4*SCALE,3.2*SCALE,0,7);ctx.fillStyle="#fff";ctx.fill();
-  ctx.beginPath();ctx.ellipse(x,y,3.2*SCALE,1.6*SCALE,0,0,7);ctx.fillStyle="rgba(0,0,0,.35)";ctx.fill();
- }
- // build hover ghost
- if(sel&&hover){const t=TENANTS[sel];if(t){
-  const ok=canPlace(hover[0],hover[1],t.w,t.h);
-  ctx.globalAlpha=.55;
-  drawShopBox(hover[0],hover[1],t.w,t.h,ok?"#4caf50":"#e53935",t.name,1);
-  ctx.globalAlpha=1;}}
- requestAnimationFrame(draw);
-}
+  ctx.beginPath();ctx.ellipse(x,y,3.2*SCALE,1.6*SCALE,0,0,7);ctx.fillStyle="rgba(0,0,0,.35)";ctx.fill();}
+ if(sel&&hover){const t=TENANTS[sel];
+  if(t){const okk=S.level>=t.unlock&&canPlace(hover[0],hover[1],t.w,t.h);
+   ctx.globalAlpha=.55;drawShopBox(hover[0],hover[1],t.w,t.h,okk?"#4caf50":"#e53935",t.name,1,null);ctx.globalAlpha=1;}}
+ requestAnimationFrame(draw);}
 function drawShopBox(gx,gy,w,h,color,label,lvl,sh){
- const x=isoX(gx,gy),y=isoY(gx,gy);
- const hw=w*TW/2*SCALE,hh=h*TH/2*SCALE,bh=34*SCALE*(1+ .06*(lvl-1));
- // base diamond at origin covers w x h: corners
+ const x=isoX(gx,gy),y=isoY(gx,gy),bh=34*SCALE*(1+.06*(lvl-1));
  const c=[[x,y],[x+w*TW/2*SCALE,y+w*TH/2*SCALE],[x+(w-h)*TW/2*SCALE,y+(w+h)*TH/2*SCALE],[x-h*TW/2*SCALE,y+h*TH/2*SCALE]];
- // walls: draw two faces
  const top=c.map(p=>[p[0],p[1]-bh]);
- // left face (corner 3->0->top)
  ctx.beginPath();ctx.moveTo(c[3][0],c[3][1]);ctx.lineTo(c[0][0],c[0][1]);ctx.lineTo(top[0][0],top[0][1]);ctx.lineTo(top[3][0],top[3][1]);ctx.closePath();
  ctx.fillStyle=shade(color,-25);ctx.fill();
  ctx.beginPath();ctx.moveTo(c[0][0],c[0][1]);ctx.lineTo(c[1][0],c[1][1]);ctx.lineTo(top[1][0],top[1][1]);ctx.lineTo(top[0][0],top[0][1]);ctx.closePath();
  ctx.fillStyle=color;ctx.fill();
- // roof
  ctx.beginPath();ctx.moveTo(top[0][0],top[0][1]);ctx.lineTo(top[1][0],top[1][1]);ctx.lineTo(top[2][0],top[2][1]);ctx.lineTo(top[3][0],top[3][1]);ctx.closePath();
  ctx.fillStyle=shade(color,18);ctx.fill();ctx.strokeStyle="rgba(0,0,0,.25)";ctx.stroke();
- // sign
  const cx=top[2][0],cy=top[2][1];
- ctx.font=`bold ${Math.max(9,10*SCALE)}px sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";
+ ctx.font="bold "+Math.max(9,10*SCALE)+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
  ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillText(label,cx,cy-4*SCALE);
  if(lvl>1){ctx.fillStyle="#ffd54f";ctx.fillText("Lv"+lvl,cx,cy+8*SCALE);}
- if(sh&&dotPop.has(sh.id)){ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(cx,cy-bh-6*SCALE,3.5*SCALE,0,7);ctx.fill();}
-}
-function shade(hex,p){const n=parseInt(hex.slice(1),16);let r=(n>>16)+p,g=((n>>8)&255)+p,b=(n&255)+p;
- r=Math.max(0,Math.min(255,r));g=Math.max(0,Math.min(255,g));b=Math.max(0,Math.min(255,b));
+ if(sh){const sat=satOf(S,sh);
+  if(sat<.85){ctx.font=Math.max(11,13*SCALE)+"px sans-serif";ctx.fillText("😠",cx,cy-bh-8*SCALE);}
+  else if(sat<.95){ctx.font=Math.max(11,13*SCALE)+"px sans-serif";ctx.fillText("😐",cx,cy-bh-8*SCALE);}}}
+function shade(hex,p){const n=parseInt(hex.slice(1),16);
+ const r=Math.max(0,Math.min(255,(n>>16)+p)),g=Math.max(0,Math.min(255,((n>>8)&255)+p)),b=Math.max(0,Math.min(255,(n&255)+p));
  return"rgb("+r+","+g+","+b+")";}
-let dotPop=new Set();
 /* ===== PLACEMENT ===== */
 function canPlace(gx,gy,w,h){if(gx<0||gy<0||gx+w>GW||gy+h>GH)return false;
  for(let a=0;a<w;a++)for(let b=0;b<h;b++){if(S.occ[(gx+a)+","+(gy+b)])return false;
   if(gy+b===15&&gx+a>=ENTR.x-1&&gx+a<=ENTR.x+ENTR.w)return false;}
  return true;}
-function place(tid,gx,gy){
- const t=TENANTS[tid],c=buildCost(t);
- if(S.money<c){toast("Saldo kurang, butuh "+rp(c));return false;}
- if(!canPlace(gx,gy,t.w,t.h)){toast("Posisi tidak valid");return false;}
+function place(tid,gx,gy){const t=TENANTS[tid];
+ if(S.level<t.unlock){toast("Butuh Level "+t.unlock+" buat "+t.name);sfx("error");return false;}
+ const c=buildCost(S,tid);
+ if(S.money<c){toast("Saldo kurang, butuh "+rp(c));sfx("error");return false;}
+ if(!canPlace(gx,gy,t.w,t.h)){toast("Posisi tidak valid");sfx("error");return false;}
  S.money-=c;
- const id="s"+(S.nextShopId++);
- S.shops.push({id,tid,ox:gx,oy:gy,lvl:1});
- for(let a=0;a<t.w;a++)for(let b=0;b<t.h;b++)S.occ[(gx+a)+","+(gy+b)]=id;
- S.built++;addXp(40);
- toast(t.name+" dibangun! ("+rp(c)+")");
- checkQuests();updateHud();save();return true;}
-function upgradeShop(sh){
- const t=TENANTS[sh.tid],c=upgradeCost(t,sh.lvl);
- if(S.money<c){toast("Saldo kurang, butuh "+rp(c));return false;}
- S.money-=c;sh.lvl++;addXp(60);
- toast(t.name+" → Lv"+sh.lvl+"!");
- checkQuests();updateHud();save();return true;}
-function demolish(sh){
- const t=TENANTS[sh.tid];
+ const id=addShop(S,tid,gx,gy,c);
+ S.built++;S.daily.built++;addXp(40);
+ toast(t.name+" dibangun! ("+rp(c)+")");sfx("build");
+ checkQuests();checkAch();updateHud();save();return true;}
+function upgradeShop(sh){const t=TENANTS[sh.tid],c=upgradeCost(t,sh.lvl);
+ if(S.money<c){toast("Saldo kurang, butuh "+rp(c));sfx("error");return false;}
+ S.money-=c;sh.lvl++;S.daily.upgraded++;addXp(60);
+ toast(t.name+" → Lv"+sh.lvl+"!");sfx("upgrade");
+ checkQuests();checkAch();updateHud();save();return true;}
+function demolish(sh){const t=TENANTS[sh.tid],back=Math.floor((sh.paid||buildCost(S,tid))*CFG.demoRefund);
  for(let k in S.occ)if(S.occ[k]===sh.id)delete S.occ[k];
- S.shops=S.shops.filter(s=>s.id!==sh.id);
- S.money+=Math.floor(buildCost(t)*.5);
- toast(t.name+" diroboh (+"+rp(buildCost(t)*.5)+")");
- panelShop=null;hidePanel();updateHud();save();}
+ S.shops=S.shops.filter(s=>s.id!==sh.id);delete S.sat[sh.id];
+ S.money+=back;toast(t.name+" diroboh (+"+rp(back)+")");
+ panel=null;hidePanel();updateHud();save();}
 /* ===== UI ===== */
-let sel=null,hover=null,panelShop=null;
+let sel=null,hover=null,panel=null;
 function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;
  const box=document.getElementById("toasts");box.appendChild(t);setTimeout(()=>t.remove(),2400);}
 function updateHud(){
  document.getElementById("money").innerHTML="<b>"+rp(S.money)+"</b><small>saldo</small>";
- const nps=netPerSec();
- document.getElementById("rate").innerHTML=(nps>=0?"+":"")+fmt(Math.abs(netPerSec()))+" /dtk<small>"+(nps>=0?"profit":"rugi")+" "+rp(Math.abs(netDay()))+"/hari</small>";
+ const nps=netPerSec(S);
+ document.getElementById("rate").innerHTML=(nps>=0?"+":"")+fmt(nps)+" /dtk<small>"+(nps>=0?"profit":"rugi")+" "+rp(Math.abs(netDay(S)))+"/hari</small>";
  document.getElementById("day").innerHTML="Hari "+S.day;
- document.getElementById("lvlchip").innerHTML="Lvl "+S.level+"<small>"+S.xp+"/"+xpForLevel(S.level+1)+" XP</small>";
+ document.getElementById("lvlchip").innerHTML="Lvl "+S.level+"<small>"+fmt(S.xp)+"/"+fmt(xpForLevel(S.level+1))+" XP</small>";
  document.getElementById("vis").innerHTML=fmt(totalVisitors())+"<small>pengunjung/hari</small>";
+ document.getElementById("stars").innerHTML="⭐ "+mallStars(S)+"<small>rating mall</small>";
+ document.getElementById("mutebtn").textContent=S.mute?"🔇":"🔊";
  renderBuildBar();renderQuests();
- if(panelShop)renderPanelShop();
-}
-function totalVisitors(){let v=0;for(const t of Object.values(TENANTS))v+=tenantVisitors(t);return v;}
+ if(panel)renderPanel();}
+function satFace(sat){return sat>=.95?"😊":sat>=.85?"🙂":"😕";}
 function renderBuildBar(){
  const bar=document.getElementById("bottombar");
- if(!bar.dataset.built){
-  bar.dataset.built="1";
+ if(!bar.dataset.built){bar.dataset.built="1";
   for(const tid in TENANTS){const t=TENANTS[tid];
    const b=document.createElement("div");b.className="bbtn";b.dataset.tid=tid;
-   b.innerHTML=`<span class="sw" style="background:${t.color}"></span><span class="nm">${t.name}</span><br><span class="pr">${t.w}x${t.h} · <span class="cost"></span></span>`;
-   b.onclick=()=>{sel=(sel===tid)?null:tid;panelShop=null;hidePanel();renderBuildBar();};
+   b.innerHTML='<span class="sw" style="background:'+t.color+'"></span><span class="nm">'+t.name+'</span><br><span class="pr"><span class="cost"></span></span>';
+   b.onclick=()=>{if(S.level<t.unlock){toast("🔒 Buka di Level "+t.unlock);sfx("error");return;}
+    sel=(sel===tid)?null:tid;panel=null;hidePanel();renderBuildBar();};
    bar.appendChild(b);}
-  const promo=document.createElement("div");promo.className="bbtn";promo.id="promobtn";
-  promo.onclick=buyPromo;bar.appendChild(promo);
+  const promo=document.createElement("div");promo.className="bbtn";promo.id="promobtn";promo.onclick=buyPromo;bar.appendChild(promo);
   const f2=document.createElement("div");f2.className="bbtn";f2.id="f2btn";
   f2.onclick=()=>{if(S.floor2)return;
-   if(S.level<3){toast("Butuh Level 3");return;}
-   if(S.money<5000000){toast("Saldo kurang, butuh "+rp(5000000));return;}
-   S.money-=5000000;S.floor2=true;addXp(200);
-   toast("LANTAI 2 dibuka! Visitor ×1.3");updateHud();save();};
+   if(S.level<3){toast("Butuh Level 3");sfx("error");return;}
+   if(S.money<CFG.level3Floor2Cost){toast("Saldo kurang, butuh "+rp(CFG.level3Floor2Cost));sfx("error");return;}
+   S.money-=CFG.level3Floor2Cost;S.floor2=true;addXp(200);
+   toast("LANTAI 2 dibuka! Visitor ×1.3");sfx("level");updateHud();save();};
   bar.appendChild(f2);
- }
+  const st=document.createElement("div");st.className="bbtn";st.id="staffbtn";
+  st.innerHTML='<span class="nm">👥 Staff</span><br><span class="pr">rekrut & gaji</span>';
+  st.onclick=()=>{panel={type:"staff"};renderPanel();};bar.appendChild(st);
+  const fi=document.createElement("div");fi.className="bbtn";fi.id="finbtn";
+  fi.innerHTML='<span class="nm">💰 Keuangan</span><br><span class="pr">laporan</span>';
+  fi.onclick=()=>{panel={type:"finance"};renderPanel();};bar.appendChild(fi);
+  const mi=document.createElement("div");mi.className="bbtn";mi.id="misbtn";
+  mi.innerHTML='<span class="nm">🎯 Misi</span><br><span class="pr">harian & capaian</span>';
+  mi.onclick=()=>{panel={type:"missions"};renderPanel();};bar.appendChild(mi);}
  for(const b of bar.children){
   if(b.dataset.tid){const t=TENANTS[b.dataset.tid];
+   const locked=S.level<t.unlock;
    b.classList.toggle("sel",sel===b.dataset.tid);
-   b.classList.toggle("dis",S.money<buildCost(t));
-   b.querySelector(".cost").textContent=rp(buildCost(t));}
- }
- const pb=document.getElementById("promobtn");
- const pc=promoCost();
- pb.innerHTML=`<span class="nm">📣 Promo</span><br><span class="pr">+12% visitor · ${rp(pc)}</span>`;
+   b.classList.toggle("dis",locked||S.money<buildCost(S,b.dataset.tid));
+   b.querySelector(".cost").textContent=locked?"🔒 Lvl "+t.unlock:rp(buildCost(S,b.dataset.tid));}}
+ const pb=document.getElementById("promobtn"),pc=promoCost();
+ pb.innerHTML='<span class="nm">📣 Promo</span><br><span class="pr">+'+Math.round((visitorMult(S)-1)*100)+'% visitor · '+rp(pc)+'</span>';
  pb.classList.toggle("dis",S.money<pc);
  const f2=document.getElementById("f2btn");
- if(S.floor2){f2.innerHTML=`<span class="nm">🏢 Lantai 2 ✓</span><br><span class="pr">visitor ×1.3 aktif</span>`;f2.classList.remove("dis");}
- else{f2.innerHTML=`<span class="nm">🏢 Lantai 2</span><br><span class="pr">visitor ×1.3 · ${rp(5000000)}${S.level<3?" · Lvl 3":""}</span>`;
-  f2.classList.toggle("dis",S.money<5000000||S.level<3);}
-}
+ if(S.floor2){f2.innerHTML='<span class="nm">🏢 Lantai 2 ✓</span><br><span class="pr">visitor ×1.3 aktif</span>';f2.classList.remove("dis");}
+ else{f2.innerHTML='<span class="nm">🏢 Lantai 2</span><br><span class="pr">visitor ×1.3 · '+rp(CFG.level3Floor2Cost)+(S.level<3?" · Lvl 3":"")+'</span>';
+  f2.classList.toggle("dis",S.money<CFG.level3Floor2Cost||S.level<3);}}
 function promoCost(){return 200000*Math.pow(3,S.promos);}
 function buyPromo(){const c=promoCost();
- if(S.money<c){toast("Saldo kurang");return;}
- S.money-=c;S.promos++;addXp(30);toast("Promo! Visitor +12% (total ×"+(Math.pow(1.12,S.promos)).toFixed(2)+")");
- updateHud();save();}
-function renderQuests(){
- const el=document.getElementById("qlist");el.innerHTML="";
- for(const q of QUESTS){
-  const done=S.claimed.includes(q.id);
-  const ready=!done&&q.check(S);
+ if(S.money<c){toast("Saldo kurang");sfx("error");return;}
+ S.money-=c;S.promos++;S.daily.promo++;addXp(30);
+ toast("Promo! Visitor +12% (total ×"+(Math.pow(1.12,S.promos)).toFixed(2)+")");sfx("claim");
+ checkAch();updateHud();save();}
+function renderQuests(){const el=document.getElementById("qlist");el.innerHTML="";
+ for(const q of QUESTS){const done=S.claimed.includes(q.id),ready=!done&&q.check(S);
   const d=document.createElement("div");d.className="q"+(done?" done":"");
-  d.innerHTML=`<span class="t"><b>${q.name}</b><br><small>${q.desc} · +${rp(q.reward)}</small></span>`;
+  d.innerHTML='<span class="t"><b>'+q.name+'</b><br><small>'+q.desc+' · +'+rp(q.reward)+'</small></span>';
   const btn=document.createElement("button");
   if(done){btn.textContent="✓";btn.disabled=true;}
-  else if(ready){btn.textContent="Klaim";btn.onclick=()=>{S.claimed.push(q.id);S.money+=q.reward;addXp(q.xp);toast("Misi selesai! +"+rp(q.reward));checkQuests();updateHud();save();};}
+  else if(ready){btn.textContent="Klaim";btn.onclick=()=>{S.claimed.push(q.id);S.money+=q.reward;addXp(q.xp);
+   toast("Misi selesai! +"+rp(q.reward));sfx("claim");checkQuests();updateHud();save();};}
   else{btn.textContent="…";btn.disabled=true;}
-  d.appendChild(btn);el.appendChild(d);}
-}
-function checkQuests(){/* rendered on update */}
-function renderPanelShop(){
- const sh=panelShop,t=TENANTS[sh.tid];
- const up=upgradeCost(t,sh.lvl);
- const body=document.getElementById("pbody");
- body.innerHTML=`<h3 style="color:${t.color}">${t.name} Lv${sh.lvl}</h3>
- <div class="cat">${t.cat.toUpperCase()} · ${t.w}x${t.h}</div>
- <div class="stat">
- Pengunjung: <b>${tenantVisitors(t)}/hari</b><br>
- Pengeluaran/pengunjung: ${rp(t.spend)}<br>
- Sewa: ${rp(Math.round(t.rent*Math.pow(1.35,sh.lvl-1)))}/hari<br>
- <b>Pendapatan: ${rp(tenantIncomeDay(t,sh.lvl))}/hari</b>
- </div>
- <button id="upbtn" ${S.money<up?"disabled":""}>Upgrade Lv${sh.lvl+1} · ${rp(up)}</button>
- <button id="demo" style="background:#e53935;color:#fff;margin-top:6px">Roboh (+${rp(Math.floor(buildCost(t)*.5))})</button>`;
- document.getElementById("upbtn").onclick=()=>{if(upgradeShop(sh))renderPanelShop();};
- document.getElementById("demo").onclick=()=>demolish(sh);
+  d.appendChild(btn);el.appendChild(d);}}
+function checkQuests(){}
+function checkAch(){for(const a of ACH){if(S.ach.includes(a.id))continue;
+ if(a.check(S)){S.ach.push(a.id);S.money+=a.reward;addXp(a.xp);
+  toast("🏆 Capaian: "+a.name+" +"+rp(a.reward));sfx("level");}}}
+function bar(cur,max){return '<div class="bar"><i style="width:'+Math.max(0,Math.min(100,cur/max*100))+'%"></i></div>';}
+function renderPanel(){const body=document.getElementById("pbody");
+ if(!panel){hidePanel();return;}
  document.getElementById("panel").style.display="block";
-}
-function hidePanel(){document.getElementById("panel").style.display="none";panelShop=null;}
+ if(panel.type==="shop"){const sh=panel.sh,t=TENANTS[sh.tid],up=upgradeCost(t,sh.lvl);
+  const sat=satOf(S,sh),cap=capacityOf(t,S),press=Math.round(pressureOf(t,S)*100);
+  body.innerHTML='<h3 style="color:'+t.color+'">'+t.name+' Lv'+sh.lvl+'</h3>'
+  +'<div class="cat">'+t.cat.toUpperCase()+' · '+t.w+'x'+t.h+'</div>'
+  +'<div class="stat">Kepuasan: <b>'+satFace(sat)+" "+Math.round(sat*100)+'%</b><br>'
+  +'Pengunjung: <b>'+fmt(tenantVisitors(t,S))+'/hari</b> · kapasitas '+cap+'<br>'
+  +'Kepadatan: '+press+'%'+(press>100?" (macet!)":'')+'<br>'
+  +'Pengeluaran/pengunjung: '+rp(t.spend)+'<br>'
+  +'<b>Pendapatan: '+rp(tenantIncomeDay(t,S,sh.lvl,sat))+'/hari</b></div>'
+  +'<button id="upbtn" '+(S.money<up?"disabled":"")+'>Upgrade Lv'+(sh.lvl+1)+' · '+rp(up)+' (pendapatan +35%)</button>'
+  +'<button id="demo" class="red">Roboh (+'+rp(Math.floor((sh.paid||buildCost(S,sh.tid))*CFG.demoRefund))+')</button>';
+  document.getElementById("upbtn").onclick=()=>{if(upgradeShop(sh))renderPanel();};
+  document.getElementById("demo").onclick=()=>demolish(sh);}
+ else if(panel.type==="staff"){
+  let h='<h3>👥 Staff</h3><div class="cat">Level staff memperbaiki operasional mall</div>';
+  for(const r in STAFF){const st=STAFF[r],lv=S.staff[r]||0,cost=staffUpCost(r,lv);
+   h+='<div class="row"><span>'+st.icon+' '+st.name+' Lv'+lv+'/'+st.max+'</span><b>gaji '+rp(st.sal*lv)+'/hari</b></div>'
+   +'<div style="font-size:11.5px;opacity:.75">'+st.desc+'</div>';
+   if(lv<st.max){h+='<button data-role="'+r+'" '+(S.money<cost?"disabled":"")+'>Naikkan ke Lv'+(lv+1)+' · '+rp(cost)+'</button>';}
+   else h+='<button disabled>Maksimal</button>';}
+  h+='<div class="row" style="margin-top:8px"><span>Total gaji staff</span><b>'+rp(staffSalaries(S))+'/hari</b></div>';
+  body.innerHTML=h;
+  body.querySelectorAll("button[data-role]").forEach(b=>b.onclick=()=>{
+   const r=b.dataset.role,lv=S.staff[r]||0,cost=staffUpCost(r,lv);
+   if(S.money<cost||lv>=STAFF[r].max){sfx("error");return;}
+   S.money-=cost;S.staff[r]=lv+1;addXp(50);
+   toast(STAFF[r].name+" → Lv"+(lv+1)+"!");sfx("upgrade");checkAch();updateHud();save();renderPanel();});}
+ else if(panel.type==="finance"){
+  let h='<h3>💰 Keuangan</h3><div class="cat">Rincian per hari</div>';
+  for(const sh of S.shops){const t=TENANTS[sh.tid];
+   h+='<div class="row"><span>'+t.name+' Lv'+sh.lvl+'</span><b>'+rp(tenantIncomeDay(t,S,sh.lvl,satOf(S,sh)))+'</b></div>';}
+  h+='<div class="row"><span><b>Total pendapatan</b></span><b>'+rp(incomeDay(S))+'</b></div>';
+  h+='<div class="row"><span>Operasional (listrik, kebersihan, dll)</span><b>-'+rp(EXPENSES_DAY)+'</b></div>';
+  if(staffSalaries(S)>0)h+='<div class="row"><span>Gaji staff</span><b>-'+rp(staffSalaries(S))+'</b></div>';
+  h+='<div class="row"><span><b>Laba bersih</b></span><b style="color:'+(netDay(S)>=0?"#4caf50":"#e53935")+'">'+rp(netDay(S))+'</b></div>';
+  h+='<div class="row"><span>Total terkumpul</span><b>'+rp(S.earnedTotal)+'</b></div>'
+  +'<div class="row"><span>Hari positif</span><b>'+S.posDays+'</b></div>';
+  body.innerHTML=h;}
+ else if(panel.type==="missions"){
+  let h='<h3>🎯 Misi</h3><div class="cat">Harian · reset tiap hari mall</div>';
+  for(const id of S.daily.items){const m=DAILY_POOL.find(d=>d.id===id);if(!m)continue;
+   const done=S.daily.claimed.includes(id),cur=Math.min(m.progress(S),m.target(S)),tgt=m.target(S);
+   const reward=120000+20000*S.day;
+   h+='<div class="row"><span>'+m.name+'<br><small>'+fmt(cur)+'/'+fmt(tgt)+' · +'+rp(reward)+'</small></span>';
+   if(done)h+='<b>✓</b>';
+   else if(cur>=tgt)h+='<button data-mis="'+id+'" style="width:auto;margin:0;padding:5px 10px">Klaim</button>';
+   else h+='<b>'+Math.round(cur/tgt*100)+'%</b>';
+   h+='</div>';}
+  h+='<h3 style="margin-top:12px">🏆 Capaian</h3>';
+  for(const a of ACH){const got=S.ach.includes(a.id);
+   h+='<div class="row" style="opacity:'+(got?1:.55)+'"><span>'+(got?"✓ ":"• ")+a.name+'</span><b>+'+rp(a.reward)+'</b></div>';}
+  body.innerHTML=h;
+  body.querySelectorAll("button[data-mis]").forEach(b=>b.onclick=()=>{
+   const id=b.dataset.mis;if(S.daily.claimed.includes(id))return;
+   S.daily.claimed.push(id);const reward=120000+20000*S.day;
+   S.money+=reward;addXp(120);toast("Misi harian selesai! +"+rp(reward));sfx("claim");
+   updateHud();save();renderPanel();});}
+ else if(panel.type==="level"){
+  const need=xpForLevel(S.level+1);
+  let h='<h3>Lvl '+S.level+'</h3><div class="cat">'+fmt(S.xp)+' / '+fmt(need)+' XP ke level berikutnya</div>'
+  +bar(S.xp,need)
+  +'<div class="stat">Rating mall: <b>⭐ '+mallStars(S)+'/5</b> (kepuasan & perkembangan)<br>'
+  +'Toko: <b>'+S.built+'</b> · Hari: <b>'+S.day+'</b><br>'
+  +'Hari profit: <b>'+S.posDays+'</b> · Total terkumpul: <b>'+rp(S.earnedTotal)+'</b></div>';
+  body.innerHTML=h;}}
+function hidePanel(){document.getElementById("panel").style.display="none";panel=null;}
 document.getElementById("pclose").onclick=hidePanel;
+document.getElementById("lvlchip").onclick=()=>{panel={type:"level"};renderPanel();};
+document.getElementById("mutebtn").onclick=()=>setMute(!S.mute);
 /* ===== INPUT ===== */
-function getPos(ev){const r=cv.getBoundingClientRect();
- return[(ev.clientX-r.left)*devicePixelRatio,(ev.clientY-r.top)*devicePixelRatio];}
+function getPos(ev){const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+ return[(ev.clientX-r.left)*dpr,(ev.clientY-r.top)*dpr];}
 cv.addEventListener("mousemove",ev=>{if(!sel)return;const[mx,my]=getPos(ev);hover=screenToCell(mx,my);});
 cv.addEventListener("mouseleave",()=>hover=null);
 cv.addEventListener("click",ev=>{
  const[mx,my]=getPos(ev);const[gx,gy]=screenToCell(mx,my);
- if(sel){const t=TENANTS[sel];
-  if(place(sel,gx,gy)){sel=null;hover=null;renderBuildBar();}
-  return;}
- // find shop hit: iterate cells of shops, pick top-most (max gx+gy containing cell)
+ if(sel){if(place(sel,gx,gy)){sel=null;hover=null;renderBuildBar();}return;}
  let hit=null;
  for(const sh of S.shops){const t=TENANTS[sh.tid];
   if(gx>=sh.ox&&gx<sh.ox+t.w&&gy>=sh.oy&&gy<sh.oy+t.h){if(!hit||(sh.ox+sh.oy)>(hit.ox+hit.oy))hit=sh;}}
- if(hit){panelShop=hit;renderPanelShop();}else hidePanel();
-});
-cv.addEventListener("touchstart",ev=>{if(sel&&ev.touches[0]){const r=cv.getBoundingClientRect();
- hover=screenToCell((ev.touches[0].clientX-r.left)*devicePixelRatio,(ev.touches[0].clientY-r.top)*devicePixelRatio);}},{passive:true});
+ if(hit){panel={type:"shop",sh:hit};renderPanel();}else hidePanel();});
+function touchCell(ev){const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+ return screenToCell((ev.touches[0].clientX-r.left)*dpr,(ev.touches[0].clientY-r.top)*dpr);}
+cv.addEventListener("touchstart",ev=>{if(sel&&ev.touches[0])hover=touchCell(ev);},{passive:true});
+cv.addEventListener("touchmove",ev=>{if(sel&&ev.touches[0])hover=touchCell(ev);},{passive:true});
 /* ===== GAME LOOP ===== */
-function simDay(){
- S.day++;S.visToday=totalVisitors();
+function rolloverDaily(){if(S.daily.idx!==S.day){
+ S.daily={idx:S.day,earned:0,built:0,upgraded:0,promo:0,claimed:[],items:pickDaily(S.day)};}}
+function simDay(){S.day++;S.visToday=totalVisitors();
  const net=netDay();
  if(net>0)S.posDays++;
- S.money=Math.max(0,S.money+net);
  addXp(Math.max(0,Math.round(net/10000)));
- checkQuests();updateHud();save();
- if(S.day%7===0)toast("Hari "+S.day+"! profit "+(net>=0?"+":"")+rp(net));
-}
-let last=0,acc=0,saveT=0;
+ rolloverDaily();checkAch();sfx("day");
+ updateHud();save();
+ if(S.day%7===0)toast("Hari "+S.day+"! profit "+(net>=0?"+":"")+rp(net));}
+let last=0,saveT=0,uiT=0;
 function loop(ts){
  if(!last)last=ts;const dt=Math.min(.1,(ts-last)/1000);last=ts;
- acc+=dt;
- const rate=netPerSec();
- if(rate>0){S.money+=rate*dt;S.earnedTotal+=rate*dt;}
- S.dayT+=dt;
- if(S.dayT>=DAY_SEC){S.dayT-=DAY_SEC;simDay();}
- stepDots(dt);
+ const rate=netPerSec(S);
+ S.money=Math.max(0,S.money+rate*dt);
+ if(rate>0){S.earnedTotal+=rate*dt;S.daily.earned+=rate*dt;}
+ S.dayT+=dt;if(S.dayT>=DAY_SEC){S.dayT-=DAY_SEC;simDay();}
+ stepDots(dt);stepSat(dt);
  saveT+=dt;if(saveT>5){saveT=0;save();}
- updateRateChip();
- requestAnimationFrame(loop);
-}
-let rateT=0;
-function updateRateChip(){rateT++;if(rateT%20)return;
- const el=document.getElementById("rate");const nps=netPerSec();
- el.innerHTML=(nps>=0?"+":"")+fmt(nps)+" /dtk<small>"+(nps>=0?"profit":"rugi")+" "+rp(Math.abs(netDay()))+"/hari</small>";}
+ uiT+=dt;if(uiT>1){uiT=0;
+  const nps=netPerSec(S);
+  document.getElementById("rate").innerHTML=(nps>=0?"+":"")+fmt(nps)+" /dtk<small>"+(nps>=0?"profit":"rugi")+" "+rp(Math.abs(netDay(S)))+"/hari</small>";
+  document.getElementById("money").innerHTML="<b>"+rp(S.money)+"</b><small>saldo</small>";
+  if(panel&&(panel.type==="shop")){const sh=panel.sh;if(!S.shops.includes(sh))hidePanel();}}
+ requestAnimationFrame(loop);}
 /* ===== BOOT ===== */
 function showOffline(seconds,amount){
  const m=document.getElementById("modal"),c=document.getElementById("mcard");
  const h=Math.floor(seconds/3600),mn=Math.floor(seconds%3600/60);
- c.innerHTML=`<h2>Selamat datang kembali!</h2><p>Mall tetap beroperasi selama <b>${h} jam ${mn} menit</b> kamu pergi.<br>Penghasilan offline:<br><b style="font-size:22px;color:#ffd54f">+${rp(amount)}</b></p><button id="okbtn">Klaim!</button>`;
+ c.innerHTML='<h2>Selamat datang kembali!</h2><p>Mall tetap beroperasi selama <b>'+h+' jam '+mn+' menit</b> kamu pergi.<br>Penghasilan offline:<br><b style="font-size:22px;color:#ffd54f">+'+rp(amount)+'</b></p><button id="okbtn">Klaim!</button>';
  m.style.display="flex";
- document.getElementById("okbtn").onclick=()=>{S.money+=amount;m.style.display="none";updateHud();save();};
-}
+ document.getElementById("okbtn").onclick=()=>{S.money+=amount;sfx("claim");m.style.display="none";updateHud();save();};}
 function boot(){
- const saved=load();
- if(saved){S=saved;
-  const away=Math.floor((Date.now()-(S.lastSave||Date.now()))/1000);
-  const capped=Math.min(away,CFG.offCap*3600);
-  const amount=Math.max(0,Math.floor(netPerSec()*capped*0.5));
-  if(away>120&&amount>0)showOffline(away,amount);
- }else{S=freshState();}
+ S=load()||freshState();
+ const away=Math.floor((Date.now()-(S.lastSave||Date.now()))/1000);
+ const capped=Math.min(away,CFG.offCap*3600);
+ const amount=Math.max(0,Math.floor(netPerSec(S)*capped*CFG.offlineRate));
+ if(away>120&&amount>0)showOffline(away,amount);
  resize();updateHud();
  requestAnimationFrame(loop);requestAnimationFrame(draw);
- window.addEventListener("beforeunload",save);
-}
+ window.addEventListener("beforeunload",save);}
 boot();
 </script>
 </body>
